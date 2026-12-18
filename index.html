@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hexa Forge — Tactical Hex-Merge Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="hud-bar" aria-label="Game status">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">SCORE</span>
+          <strong id="hud-score" class="hud-val">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">BEST</span>
+          <strong id="hud-best" class="hud-val">0</strong>
+        </div>
+        <div class="hud-pill accent-pill">
+          <span class="hud-label">MAX TIER</span>
+          <strong id="hud-tier" class="hud-val">1</strong>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-hammer" class="icon-btn hammer-btn" type="button" title="Forge Hammer (H): Clear 1 blocking hex" aria-pressed="false">
+          <span class="btn-tag">HAMMER</span>
+          <span id="hammer-count" class="badge-num">1</span>
+        </button>
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound (M)">SFX ON</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause Game (P)">PAUSE</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" aria-label="Hexa Forge puzzle board"></canvas>
+
+      <div id="queue-dock" class="queue-dock" aria-label="Upcoming crystals">
+        <div class="queue-slot active-slot">
+          <span class="queue-lbl">PLACE</span>
+          <div id="cur-piece" class="piece-chip">1</div>
+        </div>
+        <div class="queue-slot next-slot">
+          <span class="queue-lbl">NEXT</span>
+          <div id="next-piece" class="piece-chip small">2</div>
+        </div>
+      </div>
+
+      <div id="overlay-start" class="overlay-card">
+        <div class="eyebrow">TACTICAL HEX-MERGE PUZZLE</div>
+        <h1 class="game-title">HEXA FORGE</h1>
+        <p class="game-sub">Place glowing crystals onto the 19-hex forge. Connect <strong>3 or more</strong> matching numbers to merge up, chain combos, and charge your Forge Hammer.</p>
+        <div class="rules-row">
+          <span>Click / Tap hex to place</span>
+          <span>3+ matching = Merge</span>
+          <span>Hammer clears blockers</span>
+        </div>
+        <button id="btn-play" class="cta-btn" type="button">PLAY NOW</button>
+      </div>
+
+      <div id="overlay-pause" class="overlay-card hidden">
+        <div class="eyebrow">PAUSED</div>
+        <h2 class="overlay-title">FORGE ON HOLD</h2>
+        <div class="overlay-btns">
+          <button id="btn-resume" class="cta-btn" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="ghost-btn" type="button">RESTART</button>
+        </div>
+      </div>
+
+      <div id="overlay-gameover" class="overlay-card hidden">
+        <div class="eyebrow">BOARD FULL</div>
+        <h2 class="overlay-title">FORGE COMPLETE</h2>
+        <div class="final-grid">
+          <div class="final-stat"><span>SCORE</span><strong id="final-score">0</strong></div>
+          <div class="final-stat"><span>BEST</span><strong id="final-best">0</strong></div>
+          <div class="final-stat"><span>PEAK TIER</span><strong id="final-tier">1</strong></div>
+        </div>
+        <button id="btn-retry" class="cta-btn" type="button">PLAY AGAIN</button>
+      </div>
+    </main>
+
+    <footer class="foot-bar">
+      <span>TAP / CLICK HEX TO PLACE · H HAMMER · P PAUSE · M MUTE</span>
+      <span>PerryZ Studio</span>
+    </footer>
+  </div>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
