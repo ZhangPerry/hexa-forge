@@ -338,7 +338,17 @@ html, body {
   overflow: hidden;
 }
 
+.foot-mobile {
+  display: none;
+}
+
 @media (max-width: 520px) {
+  .foot-desktop {
+    display: none;
+  }
+  .foot-mobile {
+    display: inline;
+  }
   .hud-bar {
     padding: 8px 10px;
     gap: 6px;
