@@ -342,7 +342,7 @@ html, body {
   display: none;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .foot-desktop {
     display: none;
   }
